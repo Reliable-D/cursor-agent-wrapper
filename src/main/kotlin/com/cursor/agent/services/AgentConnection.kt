@@ -64,7 +64,8 @@ class AgentConnection(
                     agentPath = settings.agentPath,
                     apiKey = settings.apiKey.ifEmpty { null },
                     authToken = settings.authToken.ifEmpty { null },
-                    endpoint = settings.endpoint.ifEmpty { null }
+                    endpoint = settings.endpoint.ifEmpty { null },
+                    httpProxy = settings.httpProxy.ifEmpty { null }
                 )
 
                 setupClientHandlers(client)

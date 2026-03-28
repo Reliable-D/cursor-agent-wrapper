@@ -18,7 +18,7 @@ repositories {
 
 dependencies {
     intellijPlatform {
-        local("C:/Program Files/Huawei/DevEco Studio 6")
+        local("/Applications/DevEco-Studio.app/Contents")
     }
 
     implementation("com.google.code.gson:gson:2.11.0")

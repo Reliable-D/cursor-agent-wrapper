@@ -15,7 +15,8 @@ class ACPClient(
     private val agentPath: String,
     private val apiKey: String? = null,
     private val authToken: String? = null,
-    private val endpoint: String? = null
+    private val endpoint: String? = null,
+    private val httpProxy: String? = null
 ) {
     private val log = Logger.getInstance(ACPClient::class.java)
     private val gson = Gson()
@@ -58,6 +59,16 @@ class ACPClient(
 
             val pb = ProcessBuilder(command)
             pb.redirectErrorStream(false)
+
+            if (!httpProxy.isNullOrBlank()) {
+                val env = pb.environment()
+                env["HTTP_PROXY"] = httpProxy
+                env["HTTPS_PROXY"] = httpProxy
+                env["http_proxy"] = httpProxy
+                env["https_proxy"] = httpProxy
+                log.info("Using HTTP proxy for Agent: $httpProxy")
+            }
+
             process = pb.start()
 
             writer = OutputStreamWriter(process!!.outputStream, Charsets.UTF_8)

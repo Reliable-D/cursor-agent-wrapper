@@ -15,6 +15,7 @@ class AgentSettings : PersistentStateComponent<AgentSettings.State> {
         var apiKey: String = "",
         var authToken: String = "",
         var endpoint: String = "",
+        var httpProxy: String = "",
         var autoApprovePermissions: Boolean = false,
         var autoConnect: Boolean = true,
         var defaultMode: String = "agent",

@@ -16,6 +16,7 @@ class AgentSettingsConfigurable : Configurable {
     private var apiKeyField: JBPasswordField? = null
     private var authTokenField: JBPasswordField? = null
     private var endpointField: JBTextField? = null
+    private var httpProxyField: JBTextField? = null
     private var autoApproveBox: JBCheckBox? = null
     private var autoConnectBox: JBCheckBox? = null
     private var panel: JPanel? = null
@@ -35,6 +36,9 @@ class AgentSettingsConfigurable : Configurable {
         apiKeyField = JBPasswordField()
         authTokenField = JBPasswordField()
         endpointField = JBTextField()
+        httpProxyField = JBTextField().apply {
+            emptyText.text = "e.g. http://127.0.0.1:7890"
+        }
         autoApproveBox = JBCheckBox("Auto-approve all tool permissions (not recommended)")
         autoConnectBox = JBCheckBox("Auto-connect on project open")
 
@@ -43,6 +47,7 @@ class AgentSettingsConfigurable : Configurable {
             .addLabeledComponent(JBLabel("API Key (CURSOR_API_KEY):"), apiKeyField!!, 1, false)
             .addLabeledComponent(JBLabel("Auth Token (CURSOR_AUTH_TOKEN):"), authTokenField!!, 1, false)
             .addLabeledComponent(JBLabel("API Endpoint:"), endpointField!!, 1, false)
+            .addLabeledComponent(JBLabel("HTTP Proxy:"), httpProxyField!!, 1, false)
             .addComponent(autoConnectBox!!, 1)
             .addComponent(autoApproveBox!!, 1)
             .addComponentFillVertically(JPanel(), 0)
@@ -57,6 +62,7 @@ class AgentSettingsConfigurable : Configurable {
                 String(apiKeyField?.password ?: charArrayOf()) != settings.apiKey ||
                 String(authTokenField?.password ?: charArrayOf()) != settings.authToken ||
                 endpointField?.text != settings.endpoint ||
+                httpProxyField?.text != settings.httpProxy ||
                 autoApproveBox?.isSelected != settings.autoApprovePermissions ||
                 autoConnectBox?.isSelected != settings.autoConnect
     }
@@ -67,6 +73,7 @@ class AgentSettingsConfigurable : Configurable {
         old.apiKey = String(apiKeyField?.password ?: charArrayOf())
         old.authToken = String(authTokenField?.password ?: charArrayOf())
         old.endpoint = endpointField?.text ?: ""
+        old.httpProxy = httpProxyField?.text ?: ""
         old.autoApprovePermissions = autoApproveBox?.isSelected ?: false
         old.autoConnect = autoConnectBox?.isSelected ?: true
     }
@@ -77,6 +84,7 @@ class AgentSettingsConfigurable : Configurable {
         apiKeyField?.text = settings.apiKey
         authTokenField?.text = settings.authToken
         endpointField?.text = settings.endpoint
+        httpProxyField?.text = settings.httpProxy
         autoApproveBox?.isSelected = settings.autoApprovePermissions
         autoConnectBox?.isSelected = settings.autoConnect
     }
@@ -86,6 +94,7 @@ class AgentSettingsConfigurable : Configurable {
         apiKeyField = null
         authTokenField = null
         endpointField = null
+        httpProxyField = null
         autoApproveBox = null
         autoConnectBox = null
         panel = null
